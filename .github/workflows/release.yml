@@ -203,7 +203,6 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME}"
           image="ghcr.io/${GITHUB_REPOSITORY,,}-${{ matrix.name }}:${tag}"
-          # image="ghcr.io/baarai/artex-${{ matrix.name }}:${tag}"
           cfg="$(mktemp -d)"
           for attempt in 1 2 3; do
             if DOCKER_CONFIG="$cfg" docker manifest inspect "$image" >/dev/null; then
